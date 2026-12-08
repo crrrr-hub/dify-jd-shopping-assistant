@@ -1,0 +1,11 @@
+nodejs/
+*.zip
+difyshop-v3.sql
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+**/logs/
+**/dist/
+node_modules/

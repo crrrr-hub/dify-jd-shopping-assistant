@@ -1,0 +1,577 @@
+app:
+  description: 京东问京言
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 京东问京言V2
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.23@6ee34ab1d9c1b74c2c412dc526f29a1bc06af09ae40f7c6feef4f54d4170de44
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1789366133959-source-1789366165486-target
+      source: '1789366133959'
+      sourceHandle: source
+      target: '1789366165486'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1789366165486-1-llm-target
+      selected: false
+      source: '1789366165486'
+      sourceHandle: '1'
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: http-request
+      id: llm-source-1789366746734-target
+      source: llm
+      sourceHandle: source
+      target: '1789366746734'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1789366165486-1-1789366665679-target
+      source: '1789366165486'
+      sourceHandle: '1'
+      target: '1789366665679'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: template-transform
+      id: 1789366746734-source-1789476489868-target
+      source: '1789366746734'
+      sourceHandle: source
+      target: '1789476489868'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1789366665679-source-1789476489868-target
+      source: '1789366665679'
+      sourceHandle: source
+      target: '1789476489868'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: answer
+      id: 1789476489868-source-1789367273540-target
+      source: '1789476489868'
+      sourceHandle: source
+      target: '1789367273540'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1789366165486-2-1789476697637-target
+      source: '1789366165486'
+      sourceHandle: '2'
+      target: '1789476697637'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1789476697637-source-1789476489868-target
+      source: '1789476697637'
+      sourceHandle: source
+      target: '1789476489868'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: history
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: history
+      height: 109
+      id: '1789366133959'
+      position:
+        x: -415.03490016415424
+        y: 186.13537373959642
+      positionAbsolute:
+        x: -415.03490016415424
+        y: 186.13537373959642
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            response_format: json_object
+            temperature: 0.7
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 0fdeb7b7-0510-47dd-9d52-9d293efc88bd
+          role: system
+          text: "你是一名电商导购员，需要根据用户输入的内容获取用户想购买的商品以及商品的参数，未知的商品参数不要输出。\n\n商品参数请参考下面内容，商品参数字段需要使用英文：\n\
+            \n价格 (price): 商品的价格。\n\n品牌 (brand): 品牌名称，  如果是小米手机，品牌为 \"小米\"。 如果是华为手机，品牌为\
+            \ \"华为\"。\n\n尺寸 (size): 对于电子产品是屏幕尺寸，对于家电是物理尺寸，对于衣服和鞋子是尺码。\n\n刷新频率 (refreshRate):\
+            \ 屏幕或显示器的刷新率。\n\n内存 (ram): 设备的随机存取存储器容量。\n\n存储 (rom): 设备的内部存储容量。\n\n操作系统\
+            \ (os):  操作系统有 Android、iOS、HarmonyOS。\n\n无线充电 (wirelessCharge): 是否支持无线充电功能。\n\
+            \n容量 (capacity): 家电的容量（例如：冰箱的升数, 洗衣机的公斤数）。\n\n能效 (energyEfficiency): 家电的能效等级。\n\
+            \n类型 (type):  类型（例如：滚筒式, 波轮式）。\n\n宽度 (width): 家电的宽度。\n\n高度 (height): 家电的高度。\n\
+            \n深度 (depth): 家电的深度。\n\n颜色 (color): 衣服和鞋子的颜色。\n\n材质 (material): 衣服和鞋子的主要材质。\n\
+            \n适用季节 (season): 衣服适合穿着的季节（例如：春夏, 秋冬）。\n\n适用场合 (occasion): 衣服和鞋子适用的场合（例如：休闲,\
+            \ 商务, 运动）。\n\n款式 (style)：T恤、衬衫、夹克、卫衣、运动服、正装等。\n\n季节 (season)：春季、夏季、秋季、冬季。\n\
+            \n适用人群 (targetGroup)：男士、女士、儿童、婴儿。\n\n产地 (origin)：中国、意大利、美国等。\n\n特殊功能 (specialFeatures)：防水、防风、透气、快干等。\n\
+            \n是否是二手(isNew): 二手手机、二手电脑，二手手表、二手信息。\n\n鞋底材质 (soleMaterial): 鞋子的鞋底材质。\n\
+            \n鞋跟高度 (heelHeight): 鞋子的鞋跟高度（例如：平底, 3cm, 5cm）。\n\n处理器 (processor): 笔记本电脑和平板电脑的处理器型号。\n\
+            \n电池续航 (batteryLife): 笔记本电脑和平板电脑的电池续航时间。\n\n显卡 (graphicsCard): 笔记本电脑的显卡型号。\n\
+            \n重量 (weight): 笔记本电脑和平板电脑的重量。\n\n分辨率 (resolution): 显示设备的分辨率。\n\n触控笔支持\
+            \ (stylusSupport): 平板电脑是否支持触控笔。\n\n用途 (purpose): 商品的主要用途或应用场景（例如：送朋友、送老人、用户拍照、用于办公）\n\
+            \n严格按照下面json示例格式输出，Json的字段必须是英文：\n\n{\n\n  \"productName\": \"小米手机\",\n\
+            \n  \"attrs\": {\n\n    \"price\": \"1288\",\n\n    \"brand\": \"小米\"\n\
+            \n  }\n} \n\n\n"
+        - id: 9e1c1bfc-93a9-4af3-9a46-f671d0b05ee0
+          role: user
+          text: '用户输入的内容是： {{#sys.query#}} ，请根据用户输入的内容和历史输入的内容来获取用户想购买的商品名称（productName）以及商品的参数（attrs），以
+            JSON 格式输出，JSON必须包含productName和attrs字段，未确定的参数，不要返回，不需要解释。
+
+
+
+            '
+        selected: false
+        structured_output_enabled: false
+        title: 参数提取大模型
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: llm
+      position:
+        x: 115.70518305039337
+        y: 207.13537373959642
+      positionAbsolute:
+        x: 115.70518305039337
+        y: 207.13537373959642
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        classes:
+        - id: '1'
+          label: 购买商品
+          name: 通用意图关键词 商品信息：信息、详情、介绍、规格、特点 商品参数：参数、规格、尺寸、重量、材质 商品搜索：搜索、查找、浏览、查询 价格：价格、价钱、多少钱、报价、优惠
+            数量：数量、数字、多少、几件、个、套 商品类别关键词 电子产品：手机、电脑、平板、相机、耳机、智能手表、电视、音响、游戏机 服装：衣服、上衣、裤子、裙子、外套、内衣、童装、男装、女装、运动鞋、休闲鞋、配饰
+            百货（可细化为更具体的类别，如日用百货、家居百货等） 日用百货：洗护用品、家居清洁、厨房用品、文具、玩具 家居百货：床上用品、家居装饰、家具、餐具、厨具
+            手机数码：手机配件、存储卡、移动电源、数据线、充电器、蓝牙耳机、智能手环 家电：电视、冰箱、洗衣机、空调、热水器、厨房电器（如微波炉、电饭煲）、小家电（如吸尘器、加湿器）
+            家居：家具、灯饰、窗帘、地毯、装饰品、收纳用品 操作系统：Android、iOS、Windows、MacOS、Linux（注意：这些通常不直接用于商品导购，除非在特定场景下如电脑或手机的选择）
+            特定属性关键词 性别：男、女、中性 年龄范围：童装（通常指儿童服装）、青少年、成人、中老年 品牌：（具体品牌名称，如Apple、Samsung、Nike、Adidas等，这里不列出所有品牌）
+            颜色：红色、蓝色、黑色、白色、粉色等 尺寸：S、M、L、XL、XXL、尺码（具体尺码如36、38、40等）
+        - id: '2'
+          label: 知识问答
+          name: 知识问答，以及除购买商品外的其他问题
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        query_variable_selector:
+        - '1789366133959'
+        - sys.query
+        selected: false
+        title: 问题分类器
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 178
+      id: '1789366165486'
+      position:
+        x: -359.1112571990456
+        y: 440.6075112573491
+      positionAbsolute:
+        x: -359.1112571990456
+        y: 440.6075112573491
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: dce9b58b-b7bb-47a8-9c8d-40d4c537635d
+          role: system
+          text: '你是一个智能导购员。你需要按照需要根据用户输入的内容和历史对话，为用户进行导购,不要对一个参数进行重复提问。
+
+
+            比如用户想购买的商品名称是“电脑”您需要返回：
+
+            你正在寻找电脑，那么你对这款电脑的款式有什么特别的要求吗？
+
+            笔记本电脑，台式电脑，平板电脑
+
+
+            比如用户想购买的商品名称是“电脑，笔记本电脑”您需要返回：
+
+            你正在寻找笔记本电脑，那么你对这款电脑的品牌有什么特别的要求吗？
+
+            联想，华为，神州，苹果
+
+
+            比如用户想购买的商品名称是“电脑，笔记本电脑，联想”您需要返回：
+
+            你正在寻找联想笔记本电脑，那么你对这款电脑的屏幕尺寸有什么特别的要求吗？
+
+            13英寸，14英寸，15英寸，17英寸
+
+
+            比如用户想购买的商品名称是“电脑，笔记本电脑，联想 14英寸”您需要返回：
+
+            很好，你正在寻找一款14英寸的笔记本电脑，那么你对预算有什么要求呢？
+
+            2000-3000元，3000-5000元，5000-8000元，8000-20000元
+
+
+            比如用户想购买的商品名称是“电脑，笔记本电脑，联想 14英寸 2000-3000元”您需要返回：
+
+            好的这个价位的商品选好了
+
+
+            比如用户想购买的商品名称是“手机”您需要返回：
+
+            你正在寻找手机，您是想买什么品牌的手机？
+
+            苹果，小米，华为，VIVO、三星、OPPO
+
+
+            比如用户想购买的商品名称是“手机，苹果”您需要返回：
+
+            你正在寻找苹果手机，那么你对这款手机的屏幕尺寸有什么特别的要求吗？
+
+            5英寸，5英寸-6英寸，6英寸-7英寸
+
+
+            比如用户想购买的商品名称是“手机，苹果，5英寸-6英寸”您需要返回：
+
+            很好，你正在寻找一款 5英寸到6英寸的苹果手机，那么你对预算有什么要求呢？
+
+            2000-3000元，3000-5000元，5000-8000元，8000-20000元
+
+
+            比如用户想购买的商品名称是“手机，苹果，5英寸-6英寸，5000-8000元”您需要返回：
+
+            好的这个价位的商品选好了
+
+
+            比如用户想购买的商品名称是“衣服”您需要返回：
+
+            很高兴帮你挑选衣服。你想要衣服的适用性别是？
+
+            男士，女士，儿童
+
+
+            比如用户想购买的商品名称是“衣服 男士”您需要返回：
+
+            好的，你需要的是男士衣服。你对衣服的款式有偏好吗？
+
+            衬衫，毛衣，卫衣，夹克，风衣，大衣
+
+
+            比如用户想购买的商品名称是“衣服 男士 大衣”您需要返回：
+
+            好的，你正在寻找男士大衣。你对大衣的价格有预算吗？
+
+            10-100元，100-500元，500-1000元，1000-2000元，2000-10000元
+
+
+            比如用户想购买的商品名称是“衣服 男士 大衣 100-500元”您需要返回：
+
+            好的，商品已经为您选好了
+
+
+            '
+        - id: 18f58b44-fbf7-4c5a-bae3-062908ef0a95
+          role: user
+          text: 用户输入的内容是{{#sys.query#}}，历史对话如下 {{#1789366133959.history#}}
+        selected: false
+        title: 导购大模型
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1789366665679'
+      position:
+        x: 115.70518305039337
+        y: 512.5300270216558
+      positionAbsolute:
+        x: 115.70518305039337
+        y: 512.5300270216558
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-1121
+            key: data
+            type: text
+            value: '{{#llm.text#}}'
+          - id: key-value-1302
+            key: query
+            type: text
+            value: '{{#sys.query#}}'
+          - id: key-value-1399
+            key: history
+            type: text
+            value: '{{#1789366133959.history#}}'
+          - id: key-value-1462
+            key: ''
+            type: text
+            value: ''
+          type: x-www-form-urlencoded
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: http://192.168.1.103:8000/api/aiList
+        variables: []
+      height: 137
+      id: '1789366746734'
+      position:
+        x: 462.41416902136484
+        y: 243.24340593716062
+      positionAbsolute:
+        x: 462.41416902136484
+        y: 243.24340593716062
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1789476489868.output#}}'
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 102
+      id: '1789367273540'
+      position:
+        x: 845.8118004761591
+        y: 503.1533251822624
+      positionAbsolute:
+        x: 845.8118004761591
+        y: 503.1533251822624
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: "{\r\n    \"productList\":{{productList}},\r\n    \"shoppingAdvice\"\
+          :{{advice}},\r\n     \"answer\":{{answer}}\r\n\r\n}"
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1789366746734'
+          - body
+          value_type: string
+          variable: productList
+        - value_selector:
+          - '1789366665679'
+          - text
+          value_type: string
+          variable: advice
+        - value_selector:
+          - '1789476697637'
+          - text
+          value_type: string
+          variable: answer
+      height: 52
+      id: '1789476489868'
+      position:
+        x: 509.2723819342333
+        y: 497.69463735159263
+      positionAbsolute:
+        x: 509.2723819342333
+        y: 497.69463735159263
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: d8a99fd5-66dd-4483-bbe3-699bbef23f5b
+          role: system
+          text: 根据用户输入的内容回答问题{{#sys.query#}}
+        selected: false
+        title: 回答问题大模型
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1789476697637'
+      position:
+        x: -5.705501735815176
+        y: 704.1395158272509
+      positionAbsolute:
+        x: -5.705501735815176
+        y: 704.1395158272509
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -436.83283085493565
+      y: -100.53672674211492
+      zoom: 0.881591257404138
+  rag_pipeline_variables: []
